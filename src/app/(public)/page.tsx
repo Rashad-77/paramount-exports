@@ -310,7 +310,7 @@ export default async function HomePage() {
       <GalleryCarousel photos={gallery.workshop} />
 
       {/* 2. Why choose us */}
-      <section aria-labelledby="why-title" className="sec sec-white">
+      <section aria-labelledby="why-title" className="sec sec-white sec-tight">
         <div className="container-page">
           <div className="flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
             <Head
@@ -334,7 +334,7 @@ export default async function HomePage() {
               </p>
             </Reveal>
           </div>
-          <ul className="mt-14 grid sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4">
             {WHY.map((w, i) => (
               <Reveal
                 as="li"
@@ -361,7 +361,7 @@ export default async function HomePage() {
       </section>
 
       {/* 3. Our products: one wide grey band per type of furniture, stacked with no gaps */}
-      <section aria-labelledby="products-title" className="sec sec-cream">
+      <section aria-labelledby="products-title" className="sec sec-cream pt-[clamp(2.25rem,1.25rem+3.5vw,4.5rem)]">
         <div className="container-page">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <Head

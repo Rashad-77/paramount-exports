@@ -21,7 +21,7 @@ export function GalleryCarousel({ photos }: { photos: Array<{ id: string; alt: s
     photo: photos.length > 0 ? photos[n % photos.length]! : null,
   }));
   return (
-    <section aria-labelledby="gallery-teaser-title" className="sec sec-white">
+    <section aria-labelledby="gallery-teaser-title" className="sec sec-white pb-0">
       <ScrollRow
         label="Gallery photographs"
         autoplay

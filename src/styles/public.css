@@ -991,6 +991,10 @@ html:has(.page-body) {
   .sec {
     padding-block: var(--section-space);
   }
+  /* Tighter vertical space for sections that sit close to their neighbours (the "why choose us" band) */
+  .sec.sec-tight {
+    padding-block: clamp(2.25rem, 1.25rem + 3.5vw, 4.5rem);
+  }
   .sec-white {
     background: #fff;
   }
