@@ -28,7 +28,9 @@ import { googleReviewLink, type GoogleReview } from "@/lib/google-reviews";
 import { ProductCard } from "@/components/public/product-card";
 import { ReviewButton } from "@/components/public/review-button";
 import { PremiumTeaser } from "@/components/public/premium";
+import { GalleryCarousel } from "@/components/public/gallery-carousel";
 import {
+  listGalleryPhotos,
   listPremiumProducts,
   listPublicCategories,
   listPublicProducts,
@@ -170,7 +172,7 @@ const CAROUSEL_REVIEWS = 12;
 const CARD_W = "w-[82%] shrink-0 snap-center sm:w-[22rem]";
 
 export default async function HomePage() {
-  const [business, categories, products, premium, accountSettings, shown] = await Promise.all([
+  const [business, categories, products, premium, accountSettings, shown, gallery] = await Promise.all([
     getBusinessSettings(),
     safe(() => listPublicCategories(), []),
     safe(
@@ -183,6 +185,7 @@ export default async function HomePage() {
     // Reviews: only Google's, saved by staff on the dashboard's Reviews page (the Review us on Google button sends visitors to Google to write theirs).
     // With none, the section only invites a first review.
     safe(() => listSavedGoogleReviews(), [] as GoogleReview[]),
+    safe(() => listGalleryPhotos(), { workshop: [] as Array<{ id: string; alt: string; url: string }> }),
   ]);
   // The heart on each card shows when customer accounts are on, as on the Products page.
   const wishlist = Boolean(accountSettings?.enabled) && customerAuthMode() !== "off";
@@ -303,8 +306,8 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 1b. The premium range: only once the owner has marked a piece premium */}
-      <PremiumTeaser pieces={premium} />
+      {/* 1b. Gallery photographs, drifting */}
+      <GalleryCarousel photos={gallery.workshop} />
 
       {/* 2. Why choose us */}
       <section aria-labelledby="why-title" className="sec sec-white">
@@ -443,6 +446,9 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* 4b. The premium range: only once the owner has marked a piece premium */}
+      <PremiumTeaser pieces={premium} />
+
       {/* 5. Made for your space */}
       <section aria-labelledby="space-title" className="sec sec-white">
         <div className="container-page grid items-center gap-12 lg:grid-cols-[0.9fr_1fr] lg:gap-20">
@@ -502,19 +508,9 @@ export default async function HomePage() {
       {/* 6. Craft: dark band with a collage and the process */}
       <section aria-labelledby="craft-title" className="sec sec-bark">
         <div className="container-page">
-          <Head
-            id="craft-title"
-            eyebrow="Our craftsmanship"
-            title={
-              <>
-                Made With Care.
-                <br />
-                Crafted From Wood.
-              </>
-            }
-            intro="Every piece moves through the same sequence of hands and machines, from selecting the board to the final coat of finish."
-            dark
-          />
+          <p id="craft-title" className="eyebrow eyebrow-light">
+            Our craftsmanship
+          </p>
           <div className="mt-12">
             <Reveal variant="up">
               <div className="process-box">

@@ -24,13 +24,6 @@
   text-transform: uppercase;
   color: var(--prem-gold);
 }
-.prem-eyebrow::before {
-  content: "";
-  width: 2rem;
-  height: 1px;
-  background: currentColor;
-  opacity: 0.7;
-}
 .prem-title {
   font-family: var(--font-premium);
   font-weight: 300;
